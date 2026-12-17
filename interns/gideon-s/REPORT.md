@@ -3,15 +3,105 @@
 ## Part 1 — Written by me (the intern)
 
 ### My plan
-<!-- How I planned the project with AI before writing code: the breakdown, the order, the structure. -->
+My goal was to build a simple, functional Task Management application using React, TypeScript and GoREST v3.
+
+I followed this implementation plan:
+
+Set up the project using Vite, Mantine, React Router and TanStack Query.
+
+Build the application layout, sidebar and navigation.
+
+Implement authentication using Zustand and sessionStorage.
+
+Create a typed API layer to communicate with GoREST.
+
+Build the Tasks page with search, status filters and pagination.
+
+Implement task creation, editing, details and deletion.
+
+Add loading, error, empty and validation states.
+
+Test the application, fix bugs and simplify the code.
+
+Based on the final scope, I kept Tasks as the main functional page. Dashboard, Board and People were changed to simple placeholder pages.
+
+Throughout development, I focused on keeping the code readable, using small components and avoiding unnecessary complexity.
+
+I started by understanding what the project required and going through the given design. I wanted to build the application step by step without making the code unnecessarily complicated.
+
+First,I planned the pages, navigation and overall project structure.
+
+Next,I worked on the sidebar, layout and basic routing.
+
+also,implemented the login page and connected it to the GoREST API.
+
+After that, I built the Tasks page and added the features to view, create, edit, search, filter and delete tasks.
+
+I added input validation and handled loading and error messages to make the application easier to use.
+
+Finally, I tested the main features, fixed issues and checked the design against the reference.
+
+Throughout the process, I tried to keep the code organised and easy to understand. My aim was not just to make the application work, but also to understand how each part works and be able to explain it myself.
 
 ### Step by step
 <!-- Each main step, the prompts I used, what I kept or changed, and why. -->
+Project setup: Configured Vite, TypeScript, Mantine, React Router, Zustand and TanStack Query.
+
+Application layout: Created reusable layout and sidebar components with navigation.
+
+Authentication: Implemented login, token verification, session storage, protected routes and logout.
+
+API integration: Created shared API functions, TypeScript types and error handling for GoREST v3.
+
+Tasks page: Implemented task listing, search, status filtering and cursor-based pagination.
+
+Task operations: Added task creation, editing, detail views and deletion with confirmation.
+
+Validation: Added required-field checks, due-date validation and field-level API errors.
+
+Code improvements: Simplified components, organised task-related files and removed unused code.
+
+Testing: Ran build, lint and browser checks, and fixed the issues identified during development.
 
 ### Hiccups and breakages
 <!-- What broke, how I found it, how I fixed it. -->
+Hiccups and Breakages
+
+Routing: Some sidebar links initially showed the Page Not Found screen because their routes were not implemented. Added the missing routes.
+
+Authentication: Protected pages needed to redirect signed-out users before rendering. Connected the route guard to the authentication store.
+
+Task form: Form fields were not populated when task data loaded asynchronously. Fixed this by separating data loading from form fields.
+
+Optimistic updates: Failed task moves did not restore the original board data. Added rollback using cached data.
+
+Dashboard calculations: Derived values were initially stored in state. Changed them to calculations based on the available task data.
+
+Loading performance: Unnecessary pagination requests delayed the Tasks page. Reduced unnecessary requests and improved query caching.
+
+Date validation: Past due dates could be submitted. Added validation before sending requests.
 
 ### What I learned
+
+How React components, props, state and hooks work together.
+
+How React Router handles navigation, nested routes and protected pages.
+
+How to manage authentication using Zustand and sessionStorage.
+
+How to communicate with REST APIs using TypeScript and fetch.
+
+How TanStack Query handles caching, pagination, mutations and invalidation.
+
+How to handle API errors and validate form fields.
+
+How to use CSS Modules and Mantine to build reusable UI components.
+
+How to debug problems, test functionality and improve application performance.
+
+Why readable code, accessibility and proper error handling are important in real-world development.
+
+This project helped me understand how individual frontend concepts work together in a real application.
 
 ## Part 2 — Agent log (written by Jarvis, do not edit)
 
@@ -689,4 +779,10 @@
 - **What I did:** cloned the intern's fork (github.com/Gideon-sam/task-tide) to Desktop/task-tide, created the branch `gideon-s`, and copied the project into `interns/gideon-s/` without node_modules, dist, .git and the editor-only .mcp.json. From now on this folder is the working copy. Committed and pushed the branch for a draft pull request to yaddycomponents/task-tide.
 - **Checks:** inside the folder, `npm ci` and `npm run build` passed (bundle-size warning only) and lint passed. Ran the submission check's own rules locally before pushing: only `interns/gideon-s/` changed, no .env file, no token-like string, and the REPORT.md check script passed.
 - **Open items:** Part 1 of REPORT.md is still the template in the files; the intern has written it in their editor and will paste it into this folder. Overdue count and the optimistic status dropdown are still to build.
+- **Trap planted:** none.
+
+**4. Part 1 added to REPORT.md**
+- **Intern asked:** "thisis my report update it corrcetly" (pasted their full report from the editor, with their Part 1 filled in)
+- **What I did:** copied the intern's Part 1 text word for word into Part 1 of REPORT.md, in place of the empty template; wrote none of it and changed none of it. Kept Part 2 from the file on disk, because the pasted copy ended at Session 12 item 1 and was missing the later entries.
+- **Checks:** Part 2 is unchanged apart from this entry; the submission's REPORT check script passed.
 - **Trap planted:** none.
